@@ -41,3 +41,9 @@ const displayedIds=new Set(window.STRIDE_MODELS.map(p=>p.id));
 window.STRIDE_MODELS=[...window.STRIDE_MODELS,...window.STRIDE_ARCHIVE.filter(p=>!displayedIds.has(p.id))].map((p,i)=>({...p,n:i+1}));
 window.STRIDE_IS_PHOTO=new URLSearchParams(location.search).get('collection')==='photo';
 window.STRIDE_PRODUCTS=window.STRIDE_IS_PHOTO?window.STRIDE_PHOTOS:window.STRIDE_MODELS;
+
+window.STRIDE_SHELF_POSITION=function(i,total){
+ const start=Math.floor(i/10)*10,count=Math.min(10,total-start),j=i-start,columns=Math.ceil(count/2);
+ const col=j%columns+Math.floor((5-columns)/2),row=Math.floor(j/columns);
+ return {x:[.137,.321,.505,.690,.876][col],y:[.423,.625][row]};
+};

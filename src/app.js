@@ -32,12 +32,12 @@ function prepareWorld(){
  if(!desktopGallery.matches||window.STRIDE_IS_PHOTO||worldPromise)return;
  worldPromise=import('./gallery-world.js').then(m=>m.mountGallery($('galleryWorld'),P,Array.from(document.querySelectorAll('.slot')))).then(w=>{
  world=w;worldActive=!opened&&arrival>.55;w.setActive(worldActive);w.setPage(shelfPage);w.progress(arrival);
- }).catch(e=>{console.warn('STRIDE gallery:',e);galleryNotice('Vista fotográfica disponible · el visor 3D se carga al elegir un par.');worldPromise=null;});
+ }).catch(e=>{console.warn('STRIDE gallery:',e);galleryNotice('Vista fotográfica disponible · el visor 3D se carga al elegir un par.');});
 }
 function visibleRange(){return [shelfPage*PAGE_SIZE,Math.min(P.length,(shelfPage+1)*PAGE_SIZE)]}
 function applyShelfPage(){
  const [start,end]=visibleRange();
- document.querySelectorAll('.slot').forEach((b,i)=>{const show=i>=start&&i<end;b.hidden=!show;b.classList.remove('model-drawn');if(show){const j=i-start;const x=[13.7,32.1,50.5,69,87.6][j%5],y=j<5?42.3:62.5;b.style.setProperty('--shelf-x',x+'%');b.style.setProperty('--shelf-y',y+'%');b.style.setProperty('--i',j);const img=b.querySelector('img');img.src=trimmedPosters.get(P[i].id)||asset(P[i]);loadPhoto(P[i]);}});
+ document.querySelectorAll('.slot').forEach((b,i)=>{const show=i>=start&&i<end;b.hidden=!show;b.classList.remove('model-drawn');if(show){const j=i-start,{x,y}=window.STRIDE_SHELF_POSITION(i,P.length);b.style.setProperty('--shelf-x',(x*100)+'%');b.style.setProperty('--shelf-y',(y*100)+'%');b.style.setProperty('--i',j);const img=b.querySelector('img');img.src=trimmedPosters.get(P[i].id)||asset(P[i]);loadPhoto(P[i]);}});
  $('shelfCount').textContent=pad(shelfPage+1)+' / '+pad(pageCount);$('shelfPrev').disabled=pageCount<2;$('shelfNext').disabled=pageCount<2;$('shelfNavigation').hidden=pageCount<2;
  $('collectionDescription').textContent=window.STRIDE_IS_PHOTO?'10 pares · colección editorial':(end-start)+' de '+P.length+' modelos · '+(shelfPage===0?'Sneakers / Sport':'Clásicos / Street');
  galleryScene.dataset.shelf=String(shelfPage+1);world?.setPage(shelfPage);
@@ -114,7 +114,7 @@ $('layers').hidden=true;$('macroView').hidden=true;$('layerControls').hidden=nex
 document.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('active',b.dataset.mode===next));
 if(p.model){
  $('modeNote').textContent=next==='orbit'?'Arrastra para girar · rueda para acercarte.':next==='layers'?'Explora los componentes disponibles del diseño.':next==='macro'?'Recorre las superficies del modelo.':'Explora la colección · desliza para cambiar de modelo.';
- const ok=await presentModel(next);if(!ok){$('layerControls').hidden=true;$('macroControls').hidden=true}
+ const ok=await presentModel(next);if(!ok){$('layerControls').hidden=true;$('macroControls').hidden=true;mode='hero';product.dataset.mode='hero';document.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('active',b.dataset.mode==='hero'))}
  if(next==='macro'&&ok)document.querySelectorAll('[data-macro]').forEach(b=>b.classList.toggle('active',b.dataset.macro==='material'));return;
 }
 hideModel();if(next==='hero'){hero.style.transform='rotateZ(-7deg)';return}

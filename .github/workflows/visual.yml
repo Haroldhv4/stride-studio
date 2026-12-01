@@ -17,6 +17,7 @@ jobs:
       - run: npm run build
       - run: npm install --no-save --package-lock=false playwright@latest
       - run: npx playwright install chromium
+      - run: node scripts/shelves-regression.mjs
       - run: node scripts/smoke.mjs
       - uses: actions/upload-artifact@v4
         if: always()

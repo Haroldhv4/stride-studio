@@ -39,3 +39,9 @@
  #shelfNavigation{gap:9px}#shelfNavigation button{width:30px;height:30px}
 }
 @media(prefers-reduced-motion:reduce){.entry-sticky #gallery .slot img,.entry-sticky #gallery .slot:before,.entry-sticky #gallery .slot .spot-light{transition:none!important}}
+
+/* Hover illuminates the support, not a text card. Physical glow aligned with the photographed ledge. */
+@media(min-width:901px){
+ .entry-sticky #gallery #shelves .slot .spot-light{inset:-32% -9% 0!important;mix-blend-mode:screen;background:radial-gradient(ellipse at 50% 8%,#ffe4bc60 0%,#ffb76e25 36%,transparent 72%)}
+ .entry-sticky #gallery #shelves .slot:hover:before,.entry-sticky #gallery #shelves .slot:focus-visible:before{box-shadow:0 0 9px 3px #ff9b3ac9,0 8px 22px 7px #ff8b4260}
+}
