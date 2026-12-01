@@ -34,3 +34,10 @@
 
 #gallerySwitch{font-size:10px;letter-spacing:.06em;color:#eed1a9}.entry-sticky .gallery-footer{gap:10px}.entry-sticky .slot img{position:relative;z-index:0}.entry-sticky .slot .shoe-support{z-index:-1}
 @media(max-width:650px){#gallerySwitch{font-size:9px}.entry-sticky .gallery-footer>span:first-child{display:none}}
+
+/* Los controles siempre quedan por encima del escenario de inspección. */
+.product-top{z-index:6;pointer-events:none}.product-top button{pointer-events:auto;position:relative;padding:7px 0}.product-top span{pointer-events:none}
+.product-bottom{z-index:5}.info{z-index:4}.arrow-controls,.mode-controls,#layerControls,#macroControls{z-index:5}
+#modelView{inset:-8% -6%}.entry-sticky .slot img{max-height:clamp(92px,20vh,185px)}
+.entry-sticky .slot .spot-light:after{opacity:.7}.entry-sticky .slot:hover .spot-light:after,.entry-sticky .slot:focus-visible .spot-light:after{opacity:1}
+@media(max-width:650px){.product-top button{padding:2px 0}.entry-sticky .slot img{max-height:84px}}

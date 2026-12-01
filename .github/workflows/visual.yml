@@ -16,7 +16,7 @@ jobs:
       - run: npm run check
       - run: npm run build
       - run: npm install --no-save --package-lock=false playwright@latest
-      - run: npx playwright install --with-deps chromium
+      - run: npx playwright install chromium
       - run: node scripts/smoke.mjs
       - uses: actions/upload-artifact@v4
         if: always()
