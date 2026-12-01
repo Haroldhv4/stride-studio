@@ -36,5 +36,8 @@ const premium=[
  ['old-skool','OLD SKOOL','Skate','Neutro','Silueta clásica de skate con suela de goma.',80,'#3a3531','#95877a','#f0d7bc',true],
 ].map(x=>({id:x[0],name:x[1],category:x[2],color:x[3],desc:x[4],price:x[5],bg:x[6],light:x[7],accent:x[8],anatomy:x[9],material:'Modelo de exhibición · materiales del GLB',model:'modelos/'+x[0]+'.glb',poster:'modelos/'+x[0]+'.webp',premium:true}));
 window.STRIDE_MODELS=[premium[0],premium[1],premium[2],premium[3],original['running-shoe'],original['trail-shoe'],premium[4],premium[5],original['basketball-shoe'],original['court-sneaker']].map((p,i)=>({...p,n:i+1}));
+// Dos paredes sin duplicados: los seis originales restantes recuperan su lugar.
+const displayedIds=new Set(window.STRIDE_MODELS.map(p=>p.id));
+window.STRIDE_MODELS=[...window.STRIDE_MODELS,...window.STRIDE_ARCHIVE.filter(p=>!displayedIds.has(p.id))].map((p,i)=>({...p,n:i+1}));
 window.STRIDE_IS_PHOTO=new URLSearchParams(location.search).get('collection')==='photo';
 window.STRIDE_PRODUCTS=window.STRIDE_IS_PHOTO?window.STRIDE_PHOTOS:window.STRIDE_MODELS;
