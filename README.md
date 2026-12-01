@@ -23,3 +23,5 @@ Abre http://localhost:5173. Los diez GLB y sus pósteres ya están en el reposit
 ## Validación
 
 `npm run check` verifica sintaxis, existencia de los 10 GLB, su cabecera y mallas, pósteres y recursos editoriales. La inspección de los movimientos WebGL exige ejecutar el proyecto en un navegador con aceleración gráfica. `npm run build` genera dist para servidor estático.
+
+Los pósteres GLB se ajustan automáticamente por su contorno alfa para apoyar visualmente el calzado sobre el estante. El visor invalida cargas anteriores al cambiar de producto.
