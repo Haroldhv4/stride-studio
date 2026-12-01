@@ -66,3 +66,12 @@
  #product .mode-controls button{padding:8px 12px}
 }
 @media(prefers-reduced-motion:reduce){.entry-depth{display:none}.entry-sticky #gallery{transform:none!important}#product .mode-controls button{transition:none}}
+
+/* Macro is an immersive close-up, not a rectangular photograph floating on the stage. */
+#product[data-mode="macro"] #stage{width:100%;overflow:visible}
+#product[data-mode="macro"] #modelView{inset:-3% -7% 0 -6%;overflow:hidden;mask-image:radial-gradient(ellipse 76% 78% at 50% 49%,#000 55%,#000c 77%,transparent 100%);-webkit-mask-image:radial-gradient(ellipse 76% 78% at 50% 49%,#000 55%,#000c 77%,transparent 100%)}
+#product[data-mode="macro"] #macroView{mask-image:radial-gradient(ellipse 80% 80% at 50% 50%,#000 60%,transparent 100%)}
+#product[data-mode="macro"] #macroControls{z-index:7}
+#product[data-mode="macro"] .studio-floor{opacity:.22}
+#product[data-mode="macro"] .studio-rays{opacity:.48}
+@media(max-width:650px){#product[data-mode="macro"] #modelView{inset:0 -3% 0}}

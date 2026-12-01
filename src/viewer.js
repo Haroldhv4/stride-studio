@@ -23,11 +23,11 @@ export function createViewer(host){
  renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.65));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=.83;
  host.append(renderer.domElement);
  const scene=new THREE.Scene(), camera=new THREE.PerspectiveCamera(37,1,.01,60), pivot=new THREE.Group();scene.add(pivot);
- const pmrem=new THREE.PMREMGenerator(renderer), env=new RoomEnvironment(), target=pmrem.fromScene(env,.05);scene.environment=target.texture;scene.environmentIntensity=.64;env.dispose();pmrem.dispose();
+ const pmrem=new THREE.PMREMGenerator(renderer), env=new RoomEnvironment(), target=pmrem.fromScene(env,.05);scene.environment=target.texture;scene.environmentIntensity=.48;env.dispose();pmrem.dispose();
  scene.add(new THREE.HemisphereLight(0xfff4e4,0x222b37,.28));
- const key=new THREE.DirectionalLight(0xfff4e8,1.65);key.position.set(-3,4,4);scene.add(key);
- const rim=new THREE.DirectionalLight(0xffffff,1.65);rim.position.set(3,2,-3);scene.add(rim);
- const fill=new THREE.DirectionalLight(0xc6d9ff,.38);fill.position.set(-3,1,4);scene.add(fill);
+ const key=new THREE.DirectionalLight(0xfff4e8,2.15);key.position.set(-3,4,2.4);scene.add(key);
+ const rim=new THREE.DirectionalLight(0xffffff,1.18);rim.position.set(3,2,-3);scene.add(rim);
+ const fill=new THREE.DirectionalLight(0xc6d9ff,.30);fill.position.set(-3,1,4);scene.add(fill);
  const orbit=new OrbitControls(camera,renderer.domElement);orbit.enableDamping=true;orbit.enablePan=false;orbit.minDistance=1;orbit.maxDistance=9;orbit.enabled=false;
  const loader=new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);const cache=new Map();let product=null, groups=[], unknown=[], visible=false, frame=0, activeMode='hero', animVersion=0, desiredTilt=[0,0], fraction=0, loadVersion=0, moving=false, modelExtent=new THREE.Vector3(2.3,1,1);
  const cameraHome=new THREE.Vector3(-.73,.48,3.45), aimHome=new THREE.Vector3(0,0,0);
@@ -50,7 +50,7 @@ export function createViewer(host){
   let kind=partIndex(p,materials,o.name);
   if(kind===-2)kind=classifyMaterial(materials.join(' '));
   if(kind<0&&!p.premium)kind=classifyMaterial(o.name);
-  const m=new THREE.Mesh(o.geometry,o.material);o.matrixWorld.decompose(m.position,m.quaternion,m.scale);
+  const m=new THREE.Mesh(o.geometry,o.material);m.name=o.name;o.matrixWorld.decompose(m.position,m.quaternion,m.scale);
   (kind<0?other:slots[kind]).add(m);if(kind<0)unclassified++;else count[kind]++;
  });
  const extent=new THREE.Box3().setFromObject(root).getSize(new THREE.Vector3());
@@ -84,7 +84,7 @@ export function createViewer(host){
  let hit=ray.intersectObject(pivot,true).find(x=>x.object.isMesh);
  if(!hit){ray.set(center.clone().addScaledVector(direction,8),direction.clone().negate());hit=ray.intersectObject(pivot,true).find(x=>x.object.isMesh)}
  const target=hit?hit.point.clone():center.clone();
- const distance=hit?Math.max(.85,ext.x*.39):Math.max(2.3,ext.length()*1.15);
+ const distance=hit?Math.max(.90,ext.x*.43):Math.max(2.3,ext.length()*1.15);
  const position=target.clone().addScaledVector(direction,distance);
  const from=camera.position.clone(),aim=orbit.target.clone();
  // Arc around the shoe before approaching; never travel in a straight line through the mesh.
