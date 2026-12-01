@@ -1,0 +1,41 @@
+
+/* Main / photographic architecture and physically textured footwear. */
+.entry-copy{bottom:13vh;left:5vw}
+.entry-copy h1{font-size:clamp(45px,5.3vw,96px);letter-spacing:-.065em;text-shadow:0 4px 30px #0007}
+.entry-copy p{font-size:13px;line-height:1.5}
+.entry-shade{background:linear-gradient(0deg,#08090acc,transparent 37%),linear-gradient(90deg,#05060865,transparent 57%)}
+.entry-sticky #gallery{transform:scale(calc(1 + .08 * var(--approach,0)));transform-origin:50% 52%}
+.gallery-photograph{background-image:linear-gradient(180deg,#080a0c24,transparent 24%,transparent 80%,#08090b40),url('../assets/gallery-realism.webp')}
+.entry-sticky .gallery-heading h2{font-size:clamp(22px,2.2vw,34px);letter-spacing:-.045em}
+.entry-sticky .gallery-heading p{letter-spacing:.08em;font-size:10px}
+.entry-sticky #gallery .slot-meta{background:#17191be6;border-color:#ffffff17;min-height:32px;box-shadow:0 3px 12px #0005}
+@media(min-width:901px){.entry-sticky #gallery .slot:before{top:84%;height:3px;left:1%;right:1%;box-shadow:0 0 9px 3px #ff8c3c9e,0 7px 24px 5px #ff8b4270}.entry-sticky #gallery .slot-meta{top:94%}}
+#product .product-bg{background:radial-gradient(ellipse at 42% 39%,color-mix(in srgb,var(--light) 42%,#181d21),color-mix(in srgb,var(--bg) 43%,#111418) 50%,#080a0d 100%)}
+#product[data-mode="layers"] .product-bg,#product[data-mode="macro"] .product-bg{background:radial-gradient(ellipse at 47% 48%,#343d42,#15191d 57%,#070a0d 100%)}
+#product .studio-rays{opacity:.68}
+#product[data-mode="hero"] .studio-rays{opacity:.15}
+#product[data-mode="layers"] .studio-rays{opacity:.9}
+.studio-floor{height:42%;bottom:5%;background:radial-gradient(ellipse at 39% 1%,#a3bfcb24,transparent 56%),radial-gradient(ellipse at 80% 14%,#e17d302c,transparent 65%),repeating-linear-gradient(95deg,#a8bdc30a 0 1px,transparent 2px 95px)}
+#word{font-size:clamp(75px,13.8vw,240px)!important;color:#e4e8e52b;top:27%;left:4.3vw;right:25vw;letter-spacing:-.075em}
+#product[data-mode="hero"] #word{opacity:.92}
+#product[data-mode="layers"] #word,#product[data-mode="macro"] #word{opacity:0}
+#stage{height:87%}
+#product[data-mode="layers"] #stage{height:calc(100% - 150px);align-self:flex-start;margin-top:14px}
+#product[data-mode="layers"] #modelView{inset:0 -4% 3%}
+#product[data-mode="macro"] #stage{height:calc(100% - 120px);align-self:flex-start;margin-top:18px}
+#product[data-mode="macro"] #modelView{inset:0 -2% 0}
+#layerControls{bottom:70px;min-height:55px;max-width:96%;background:#0d1216e0;border-color:#d5d8d320}
+#layerControls .parts-note{display:none}
+#partLegend{font-size:10px}
+.anatomy-caption{display:none;position:absolute;left:4.7vw;top:18%;z-index:3;pointer-events:none;color:#e9eeed}
+.anatomy-caption span{display:block;font-size:9px;letter-spacing:.16em;color:#b4c0c5;margin-bottom:9px}
+.anatomy-caption strong{font-size:clamp(20px,2vw,32px);font-weight:500;line-height:1.03;letter-spacing:-.045em}
+#product[data-mode="layers"] .anatomy-caption{display:block}
+#product[data-mode="layers"] .scene-counter{display:none}
+#pedestal{opacity:.45;box-shadow:0 12px 32px #0004;background:radial-gradient(ellipse at 50% 24%,#000a,#080c1020 62%,transparent 74%);border:0}
+#product[data-mode="orbit"] #pedestal{border:1px solid #9ca8ac33;border-bottom:2px solid #c8aa87;background:radial-gradient(ellipse at 50% 24%,#566064,#1f2428 60%,#101417);box-shadow:0 8px 30px #0008,0 4px 10px #e0af6a30}
+.info h2{font-size:clamp(37px,4.7vw,78px);letter-spacing:-.06em}
+.info .price{font-weight:550}
+.mode-controls button{padding:11px 15px;letter-spacing:.02em}
+@media(max-width:900px){.anatomy-caption{display:none!important}}
+@media(max-width:650px){#product[data-mode="layers"] #stage,#product[data-mode="macro"] #stage{height:calc(100% - 65px);margin-top:0}.entry-copy h1{font-size:15vw}#word{font-size:24vw!important}.mode-controls button{padding:9px 7px;font-size:9px}#layerControls{bottom:49px;padding:4px 6px;min-height:39px}#partLegend{font-size:8px}.info h2{font-size:44px}}
