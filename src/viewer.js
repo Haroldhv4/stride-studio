@@ -108,5 +108,12 @@ export function createViewer(host){
  async function exit(dir){orbit.enabled=false;moving=true;const pos=pivot.position.clone(),rot=pivot.rotation.clone();await tween(460,q=>{pivot.position.set(pos.x-dir*2.1*q,pos.y+.32*q,pos.z-.65*q);pivot.rotation.set(rot.x+.26*q,rot.y-dir*1.65*q,rot.z-dir*.23*q);pivot.scale.setScalar(1-.28*q)});pivot.position.set(0,0,0);pivot.rotation.set(0,0,0);pivot.scale.setScalar(1);moving=false}
  async function enter(dir){orbit.enabled=false;moving=true;pivot.position.set(dir*2.0,.25,-.6);pivot.rotation.set(.2,dir*1.35,dir*.15);pivot.scale.setScalar(.72);await tween(760,q=>{pivot.position.set(dir*2*(1-q),.25*(1-q),-.6*(1-q));pivot.rotation.set(.2*(1-q),dir*1.35*(1-q),dir*.15*(1-q));pivot.scale.setScalar(.72+.28*q)});pivot.position.set(0,0,0);pivot.rotation.set(0,0,0);pivot.scale.setScalar(1);moving=false}
 
- return {load,show,hide,mode,macro,explode,preview,hasPixels,exit,enter,tilt(x,y){if(activeMode==='hero'&&!reduced)desiredTilt=[(.5-y)*.22,(x-.5)*.45]}};
+ async function switchProduct(p,dir,onSwap){
+  // Preload before the outgoing product moves: a slow network never leaves the stage empty.
+  await get(p);
+  if(activeMode!=='hero'||fraction>.001)await mode('hero');
+  await exit(dir);await load(p);activeMode='hero';desiredTilt=[0,0];
+  onSwap();await enter(dir);
+ }
+ return {load,show,hide,mode,macro,explode,preview,hasPixels,exit,enter,switchProduct,tilt(x,y){if(activeMode==='hero'&&!reduced)desiredTilt=[(.5-y)*.22,(x-.5)*.45]}};
 }

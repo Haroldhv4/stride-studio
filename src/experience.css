@@ -39,3 +39,6 @@
 .mode-controls button{padding:11px 15px;letter-spacing:.02em}
 @media(max-width:900px){.anatomy-caption{display:none!important}}
 @media(max-width:650px){#product[data-mode="layers"] #stage,#product[data-mode="macro"] #stage{height:calc(100% - 65px);margin-top:0}.entry-copy h1{font-size:15vw}#word{font-size:24vw!important}.mode-controls button{padding:9px 7px;font-size:9px}#layerControls{bottom:49px;padding:4px 6px;min-height:39px}#partLegend{font-size:8px}.info h2{font-size:44px}}
+
+/* Registered colors are interpolated while a new mesh moves into the same stage. */
+#product .product-bg{transition:background .7s ease}#product[data-mode="hero"] #modelView{will-change:transform}.info h2{overflow-wrap:anywhere}
