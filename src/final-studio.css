@@ -1,0 +1,68 @@
+
+/* Unified photographic art direction. The facade foreground uses the actual image, not new vector doors. */
+.entry-depth{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden;opacity:var(--entry-fade,1)}
+.entry-depth i{position:absolute;inset:0;background:url('../assets/facade.webp') center center/cover no-repeat;transform-origin:50% 59%;will-change:transform;opacity:clamp(0,calc((var(--journey,0) - .18)*5),.88)}
+.entry-depth .depth-left{clip-path:polygon(0 0,31% 0,31% 100%,0 100%);transform:translateX(calc(var(--entry-depth,0)*-1px)) scale(var(--entry-zoom,1))}
+.entry-depth .depth-right{clip-path:polygon(69% 0,100% 0,100% 100%,69% 100%);transform:translateX(calc(var(--entry-depth,0)*1px)) scale(var(--entry-zoom,1))}
+.entry-shade{z-index:0;pointer-events:none}
+.entry-copy,.entry-bottom{z-index:2}
+.entry-sticky #gallery{z-index:3}
+.entry-sticky #gallery .gallery-heading h2{font-size:clamp(24px,2.45vw,38px);letter-spacing:-.045em;font-weight:500}
+.entry-sticky #gallery .gallery-heading .kicker{letter-spacing:.22em}
+.entry-sticky #gallery .gallery-footer{background:linear-gradient(0deg,#080a0be0,transparent);min-height:42px}
+.entry-sticky #gallery .gallery-footer>span:first-child{font-size:9px}
+#galleryStatus:not([hidden]){background:#121515c9;padding:7px 10px;border:1px solid #ffffff18;max-width:72vw;font-size:10px}
+#product .product-bg{background:radial-gradient(ellipse at 44% 36%,color-mix(in srgb,var(--light) 48%,#22282a),color-mix(in srgb,var(--bg) 53%,#111418) 48%,#06090b 100%)}
+#product[data-mode="layers"] .product-bg,#product[data-mode="macro"] .product-bg{background:radial-gradient(ellipse at 42% 42%,#27343b,#11171c 50%,#06090b 95%)}
+#product .studio-rays{opacity:.48}
+#product[data-mode="hero"] .studio-rays{opacity:.22}
+#product[data-mode="layers"] .studio-rays{opacity:.86}
+#product .studio-floor{opacity:.62;filter:blur(.45px)}
+#stageShadow{position:absolute;left:18%;width:64%;height:12%;bottom:18%;pointer-events:none;z-index:-1;border-radius:50%;background:radial-gradient(ellipse,#000a 0%,#0006 32%,transparent 72%);filter:blur(12px)}
+#product[data-mode="layers"] #stageShadow,#product[data-mode="macro"] #stageShadow{opacity:0}
+#product[data-mode="hero"] #pedestal{opacity:.28;box-shadow:none}
+#product[data-mode="orbit"] #stageShadow{bottom:16%;opacity:.88}
+#product[data-mode="hero"] #word{opacity:.95;letter-spacing:-.08em;color:#e4e8e52e}
+#product #modelView{filter:drop-shadow(0 18px 22px #0006)}
+#product[data-mode="macro"] #modelView{filter:none}
+#product[data-mode="layers"] .anatomy-caption{top:17%;left:4.6vw;max-width:15vw}
+#product .info h2{overflow-wrap:normal;word-break:normal;font-size:clamp(38px,4.15vw,76px);line-height:.95;text-wrap:balance}
+#product .info .price{font-size:clamp(26px,2.3vw,34px)}
+#product .info p{line-height:1.55}
+#product .purchase .pill{min-height:44px;border-radius:4px}
+#product .mode-controls button{min-height:39px;transition:background .25s,border-color .25s;color:#e7e9e7}
+#product .mode-controls button.active{color:#101619}
+#product .arrow-controls button{width:44px;height:44px;background:#080b0e50}
+#product .thumbs button{flex-shrink:0}
+#product .thumbs{scrollbar-width:thin}
+#product .product-top button{min-height:32px}
+#product #layerControls{border-radius:8px}
+#product #macroControls button{min-height:36px}
+@media(max-width:900px){
+ .entry-depth{display:none}
+ .entry-sticky #gallery .gallery-heading h2{font-size:26px}
+}
+@media(max-width:650px){
+ .entry-sticky #gallery .gallery-heading{flex-wrap:wrap}
+ .entry-sticky #gallery .gallery-heading p{display:none}
+ .entry-sticky #gallery .gallery-heading .edition{margin-left:auto}
+ .entry-sticky #gallery .gallery-footer{gap:10px;min-height:42px;justify-content:space-between}
+ #product .show{height:50svh;min-height:330px}
+ #product .info h2{font-size:45px}
+ #product .mode-controls button{min-height:36px;padding:9px 7px}
+ #product .arrow-controls button{width:36px;height:36px}
+ #product .product-top{top:69px}
+ #product .product-top button{font-size:10px}
+}
+@media(max-height:710px) and (min-width:901px){
+ #product{padding-top:74px;padding-bottom:65px}
+ #product .product-top{top:70px}
+ #product .info h2{font-size:clamp(32px,4vw,58px);margin:12px 0}
+ #product .info p{margin-bottom:12px}
+ #product .color{margin-bottom:12px}
+ #product .price{margin-bottom:10px}
+ #product .material-info{margin-top:12px}
+ #product #sizes button{min-height:30px}
+ #product .mode-controls button{padding:8px 12px}
+}
+@media(prefers-reduced-motion:reduce){.entry-depth{display:none}.entry-sticky #gallery{transform:none!important}#product .mode-controls button{transition:none}}
