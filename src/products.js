@@ -24,5 +24,17 @@ window.STRIDE_MODELS=[
 ['penny-loafer','PENNY','Heritage / 09','Vino','Mocasín de perfil clásico con correa frontal.',125,'#482630','#925265','#ffe1ea'],
 ['ballet-flat','BALLET','Studio / 10','Rojo','Silueta plana con lazo y borde ribeteado.',85,'#6a202b','#c64f5f','#ffe0df']
 ].map((x,i)=>({id:x[0],name:x[1],category:x[2],color:x[3],desc:x[4],material:'Componentes del modelo 3D',price:x[5],bg:x[6],light:x[7],accent:x[8],model:'modelos/'+x[0]+'.glb',poster:'modelos/'+x[0]+'.webp',n:i+1}));
+
+window.STRIDE_ARCHIVE=window.STRIDE_MODELS;
+const original=Object.fromEntries(window.STRIDE_ARCHIVE.map(p=>[p.id,p]));
+const premium=[
+ ['air-force-1','AIR FORCE 1','Court','Blanco','Piel, costuras y suela de goma.',115,'#555951','#b9c1b0','#e9f2c4',true],
+ ['dunk-low','DUNK LOW','Court','Contraste','Paneles de piel y suela de perfil bajo.',115,'#372747','#8662a7','#dfd1ff',true],
+ ['gazelle','GAZELLE','Terrace','Verde','Modelo escaneado, exterior de ante y tres franjas.',100,'#253e29','#71995d','#dcffba',false],
+ ['air-jordan-1','JORDAN 1','Basketball','Contraste','Silueta de caña alta con paneles y cordones.',145,'#63282a','#bb4a4b','#ffe1cb',true],
+ ['chuck-taylor','CHUCK TAYLOR','Canvas','Lona y goma','Caña alta con puntera y base vulcanizada.',75,'#282d36','#7e8caa','#e0e7ff',true],
+ ['old-skool','OLD SKOOL','Skate','Neutro','Silueta clásica de skate con suela de goma.',80,'#3a3531','#95877a','#f0d7bc',true],
+].map(x=>({id:x[0],name:x[1],category:x[2],color:x[3],desc:x[4],price:x[5],bg:x[6],light:x[7],accent:x[8],anatomy:x[9],material:'Modelo de exhibición · materiales del GLB',model:'modelos/'+x[0]+'.glb',poster:'modelos/'+x[0]+'.webp',premium:true}));
+window.STRIDE_MODELS=[premium[0],premium[1],premium[2],premium[3],original['running-shoe'],original['trail-shoe'],premium[4],premium[5],original['basketball-shoe'],original['court-sneaker']].map((p,i)=>({...p,n:i+1}));
 window.STRIDE_IS_PHOTO=new URLSearchParams(location.search).get('collection')==='photo';
 window.STRIDE_PRODUCTS=window.STRIDE_IS_PHOTO?window.STRIDE_PHOTOS:window.STRIDE_MODELS;

@@ -33,3 +33,11 @@ Los estantes generan vistas individuales de los GLB directamente en el navegador
 La entrada usa progreso virtual de cámara: la rueda y el gesto táctil controlan un encuadre fijo, sin desplazamiento vertical de la página. La fotografía de la fachada original se aproxima al umbral y se funde con la exposición 3D. No es un escaneo 3D del edificio.
 
 En escritorio, la exposición usa una escena WebGL con pared continua, piso y diez soportes metálicos, luces suaves y los diez GLB originales. En móvil y sin WebGL se conserva la galería de imágenes. La inspección conserva los mismos modelos, con una puesta en escena cinematográfica, giro real entre productos, descenso y despiece por mallas, y acercamientos de cámara. Los modelos originales limitan el realismo: no se han creado nuevos escaneos ni partes inexistentes. El proyecto sigue siendo conceptual.
+
+## Rama cinematic-realism — estudio visual
+
+La rama conserva main. Añade un fondo arquitectónico generado con diez repisas en posiciones conocidas y un lienzo WebGL transparente para renderizar los zapatos sobre ellas. No es una escena 3D completa de la arquitectura. Se conserva el desplazamiento virtual sin mover el documento.
+
+La colección de demostración sustituye cuatro modelos de vestir y dos modelos casuales por seis sneakers de fuentes CC BY 4.0. Se conservan cuatro modelos originales y la colección editorial. Los nombres y marcas son referencias de exhibición, no productos en venta. La anatomía usa grupos de materiales del activo; no inventa piezas. Gazelle es una malla escaneada y no tiene despiece. El visor comparte coordenadas con la galería, soporta GLB meshopt, y el macro enfoca puntos detectados mediante rayos sobre el propio modelo. Créditos completos en CREDITOS.md.
+
+Ejecutar: npm ci, npm run prepare:realism (verifica/recupera los dos GLB grandes si faltan), npm run check, npm run dev. La CI de la rama importa los dos archivos pendientes y verifica la experiencia en Chromium.
