@@ -1,66 +1,25 @@
-# STRIDE. — Beyond the Sole / Studio
+# STRIDE Studio — Beyond the Sole
 
-Proyecto de experiencia de calzado con dos colecciones **independientes**. La primera usa fotografía y funciona sin Internet; la segunda utiliza Three.js y diez modelos GLB originales con licencia CC BY 4.0. No se utilizan las mallas de prueba de las entregas anteriores.
-
-## Ejecutar en local
-
-Requiere Node 20 o superior para el servidor y para el instalador. Desde la carpeta `stride-studio`:
+## Ejecutar
 
 ```bash
+npm ci
+npm run check
 npm run dev
 ```
 
-Abre http://localhost:5173. El showroom fotográfico también se puede abrir directamente con `experiencia-fotografica.html` (los recursos están incrustados). No requiere instalar paquetes.
+Abre http://localhost:5173. Los diez GLB y sus pósteres ya están en el repositorio; `npm run prepare:models` solo es necesario para recuperar un recurso faltante. Node 20 o superior.
 
-### Activar la colección 3D
+## Experiencia V2
 
-Con conexión a Internet, desde la misma carpeta:
+- La fachada original permanece. El scroll controla un recorrido anclado: la galería aparece en la misma pantalla, sin una segunda sección debajo. El recorrido es reversible.
+- Diez soportes individuales (2 × 5 en escritorio), luz superior y borde de luz cálida al enfocar o pasar el cursor. Los estantes son botones y se adaptan a móvil.
+- La colección principal utiliza diez GLB de vinish.dev, con pósteres de los mismos modelos. Al seleccionar un producto se conserva el efecto de traslado y cambio de ambiente; cuando carga el GLB se muestra un único zapato real. 360° y macro se ejecutan en ese mismo panel.
+- Anatomía: el zapato baja y gira; las mallas se separan por grupos de materiales identificables, sin cortar una imagen. El deslizador controla la separación y el botón de ensamblaje vuelve a la vista normal. No se inventan componentes ausentes; si la malla no es separable se muestra una advertencia. Los modelos son activos conceptuales, no escaneos del catálogo editorial.
+- La colección editorial original se conserva en `?collection=photo`. Sus fotos no coinciden con los GLB, por lo que las opciones de órbita y despiece se deshabilitan para no mostrar otro zapato. Bolsa y favoritos separados por colección.
+- En caso de que WebGL falle, la foto del producto permanece visible con un mensaje. No se muestra una geometría sustitutiva.
+- Compra de demostración: sin cobros ni inventario real. Créditos en CREDITOS.md.
 
-```bash
-npm install
-npm run prepare:models
-npm run dev
-```
+## Validación
 
-Abre http://localhost:5173/3d/ o pulsa «Colección 3D» en la cabecera. El instalador descarga los diez GLB y sus miniaturas a `modelos/`, verifica las cabeceras de los archivos y los guarda localmente. El navegador debe admitir WebGL 2. No es necesario instalar Blender.
-
-Para generar una distribución estática después de instalar los modelos y Three.js: `npm run build`. El resultado queda en `dist/`. El comando se detiene si falta alguno de los diez GLB o Three.js, para evitar publicar una versión incompleta. Consulta CREDITOS.md antes de redistribuir los modelos.
-
-## Estructura
-
-```text
-stride-studio/
-  index.html                   Showroom fotográfico
-  experiencia-fotografica.html Versión autónoma de la primera colección
-  src/
-    style.css                  Estilos, iluminación y transiciones
-    products.js                Datos y paletas de diez productos fotográficos
-    app.js                     Entrada, navegación, capas, macro y compra
-  assets/                      Fachada y fotografías WebP locales
-  3d/index.html                Experiencia Three.js con geometría GLB
-  modelos/                     Destino de modelos descargados
-  scripts/
-    server.mjs                 Servidor estático local
-    prepare-models.mjs         Instalación de diez modelos y miniaturas
-    build.mjs                  Empaquetado estático
-  package.json
-  CREDITOS.md
-  README.md
-```
-
-## Movimientos
-
-- Entrada fotográfica: aproximación por scroll nativo a una fachada arquitectónica, reversible, con acceso directo a la exposición. Es una animación de imagen, no una cámara libre en un edificio 3D. Las puertas están abiertas en la fotografía. La entrada tridimensional está implementada en la colección GLB.
-- Exposición fotográfica: dos filas de cinco espacios (dos columnas en móvil), luz reactiva, elevación al pasar el cursor y animación desde el estante a la ficha. Seis siluetas y cuatro variantes cromáticas.
-- Exploración: cambio de fondo, giro e inclinación 2D, navegación por rueda, flechas, miniaturas y gesto de arrastre.
-- Capas: secuencia animada de descenso, separación y ensamblaje de tres recortes de fotografía. No representa un despiece estructural real del calzado.
-- Macro: transición a recortes a resolución nativa junto a la fotografía de referencia. No inventa textura adicional.
-- Colección GLB: diez diseños independientes, cámara tridimensional, puertas y estantes, órbita real, animación entre modelos, clasificación de mallas para despiece y recorrido de cámara en macro. La anatomía depende de los nombres de las piezas originales; si no hay grupos reconocibles, no se simula un despiece.
-- Compra conceptual: tallas, buscador, favoritos, bolsa y cantidades. Sin pagos, inventario ni pedidos reales. La persistencia está implementada mediante localStorage.
-
-## Verificación de esta entrega
-
-Se revisaron siete vídeos de referencia. La interfaz fotográfica se probó en Chromium a 1440×900 y 390×844 con los mismos recursos incrustados (el navegador bloquea las navegaciones de red, incluso localhost). La selección, cambio de producto, capas, ensamblaje, macro, búsqueda, favoritos, tallas y cantidades funcionaron sin errores de JavaScript durante las pruebas. Se comprobaron las referencias locales y se corrigió el encuadre de las capas. El servidor Node respondió por HTTP desde la terminal. No se pudo comprobar persistencia tras recargar un origen web.
-
-**Límite:** las descargas externas no están disponibles en el entorno de creación. No se incluyen los binarios GLB ni node_modules, ni se verificó la escena Three.js en ejecución. El instalador y el código están preparados, pero no se certifica el realismo ni la compatibilidad de todas las mallas hasta ejecutar esa colección. No es una réplica exacta de los vídeos, ni una versión 3D lista para producción. No se ha publicado en GitHub.
-"# stride-studio" 
+`npm run check` verifica sintaxis, existencia de los 10 GLB, su cabecera y mallas, pósteres y recursos editoriales. La inspección de los movimientos WebGL exige ejecutar el proyecto en un navegador con aceleración gráfica. `npm run build` genera dist para servidor estático.
