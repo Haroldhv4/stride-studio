@@ -14,7 +14,7 @@ let browser;try{
  await page.mouse.move(600,420);await page.mouse.wheel(0,540);await page.waitForTimeout(500);assert.equal(await page.evaluate(()=>scrollY),0);await page.screenshot({path:'test-results/01b-umbral.png'});await page.mouse.wheel(0,780);await page.waitForFunction(()=>!document.getElementById('gallery').inert);await page.waitForFunction(()=>document.getElementById('galleryWorld').dataset.loaded==='10',null,{timeout:90000});await page.waitForFunction(()=>document.getElementById('gallery').dataset.previews==='10',null,{timeout:90000});await page.waitForTimeout(850);
  assert.equal(await page.locator('.slot').count(),10);
  const box=await page.locator('#gallery').boundingBox();assert.ok(box.y>=-2&&box.y+box.height<=902,'Galería fuera del encuadre');assert.equal(await page.evaluate(()=>scrollY),0);
- await page.locator('.slot').nth(0).hover();await page.screenshot({path:'test-results/02-estantes.png'});
+ await page.screenshot({path:'test-results/02a-estantes.png'});await page.locator('.slot').nth(0).hover();await page.waitForTimeout(450);await page.screenshot({path:'test-results/02-estantes.png'});
  for(let i=0;i<10;i++){
   await page.locator('.slot').nth(i).click();
   await page.waitForFunction(()=>!document.getElementById('modelView').hidden||(!document.getElementById('modelStatus').hidden&&document.getElementById('modelStatus').textContent.includes('no disponible')),{},{timeout:45000});

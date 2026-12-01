@@ -103,3 +103,7 @@ html,body{height:100%;overflow:hidden;overscroll-behavior:none;background:#10151
  .product-bottom{bottom:auto}
 }
 @media(prefers-reduced-motion:reduce){#galleryWorld,.slot img{transition:none!important}.threshold{display:none}}
+
+/* Preserve the gallery grid tracks when its shelves become absolute WebGL hotspots. */
+.entry-sticky .gallery-heading{grid-row:1;grid-column:1}.entry-sticky .shelves{grid-row:2;grid-column:1}.entry-sticky .gallery-footer{grid-row:3;grid-column:1;align-self:end;height:auto;pointer-events:none}.entry-sticky .gallery-footer a,.entry-sticky .gallery-footer button{pointer-events:auto}
+@media(min-width:901px){.entry-sticky #gallery.world-ready .shelves{grid-row:auto;grid-column:auto;inset:0;align-self:auto}.entry-sticky #gallery.world-ready .slot{margin:0}}
