@@ -27,3 +27,9 @@ Abre http://localhost:5173. Los diez GLB y sus pósteres ya están en el reposit
 Los pósteres GLB se ajustan automáticamente por su contorno alfa para apoyar visualmente el calzado sobre el estante. El visor invalida cargas anteriores al cambiar de producto.
 
 Los estantes generan vistas individuales de los GLB directamente en el navegador. Los pósteres incluidos se mantienen como respaldo hasta que el modelo esté listo. Las pruebas de Chromium revisan también el contenido visible del lienzo WebGL.
+
+## Cinematic 03
+
+La entrada usa progreso virtual de cámara: la rueda y el gesto táctil controlan un encuadre fijo, sin desplazamiento vertical de la página. La fotografía de la fachada original se aproxima al umbral y se funde con la exposición 3D. No es un escaneo 3D del edificio.
+
+En escritorio, la exposición usa una escena WebGL con pared continua, piso y diez soportes metálicos, luces suaves y los diez GLB originales. En móvil y sin WebGL se conserva la galería de imágenes. La inspección conserva los mismos modelos, con una puesta en escena cinematográfica, giro real entre productos, descenso y despiece por mallas, y acercamientos de cámara. Los modelos originales limitan el realismo: no se han creado nuevos escaneos ni partes inexistentes. El proyecto sigue siendo conceptual.
